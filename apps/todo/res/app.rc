@@ -1,0 +1,36 @@
+#include <winver.h>
+#include "version.h"  // build/version.h (the build passes --include-dir build)
+
+// To-do's icon: a checklist on a slate tile (make_icon.py draws it).
+1 ICON "app.ico"
+1 24 "app.manifest"
+
+// The built-in UI languages: lang\*.txt joined by the build (see shared/i18n.cpp), only the phrases To-do uses
+// (scripts/filter-languages.ps1).
+LANGS RCDATA "todo_languages.txt"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION WB_VERSION_RESOURCE
+PRODUCTVERSION WB_VERSION_RESOURCE
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "BatteryHub contributors"
+      VALUE "FileDescription", "To-do"
+      VALUE "InternalName", "Todo"
+      VALUE "LegalCopyright", "Copyright (C) 2026 BatteryHub contributors"
+      VALUE "ProductName", "Krispy Tools To-do"
+      VALUE "FileVersion", WB_VERSION_STRING
+      VALUE "ProductVersion", WB_VERSION_STRING
+      VALUE "OriginalFilename", "Todo.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
